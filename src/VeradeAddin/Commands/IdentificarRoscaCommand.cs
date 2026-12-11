@@ -7,10 +7,10 @@ namespace VeradeAddin.Commands
 {
     /// <summary>
     /// "Identificar rosca / taladro": a TOGGLE button (assembly level). Activating it enters a
-    /// pick-mode — the button stays pressed and, every time the user clicks a hole's circular edge
-    /// (or cylindrical face), a Measure-style callout appears in the graphics area with the thread
-    /// designation and diameters (including the min/max of countersink/counterbore holes). Clicking
-    /// the button again leaves the mode.
+    /// pick-mode — the button stays pressed and, every time the user clicks a hole's cylindrical face,
+    /// a Measure-style callout appears in the graphics area: thread (with its pitch) and thread length
+    /// on a threaded hole, only the diameter on any other. A circular edge shows its own Ø; a cone shows
+    /// nothing. Clicking the button again leaves the mode.
     ///
     /// Pure dispatch + logging; the pick-mode session and all SolidWorks work live in
     /// <see cref="ISolidWorksService"/>.
@@ -29,8 +29,8 @@ namespace VeradeAddin.Commands
         }
 
         public string Name { get { return "Identificar rosca"; } }
-        public string Tooltip { get { return "Identificar rosca / taladro (Ensamblaje)"; } }
-        public string Hint { get { return "Actívalo y haz clic en el borde de un taladro para ver su rosca y diámetros; púlsalo de nuevo para salir"; } }
+        public string Tooltip { get { return "Identificar rosca"; } }
+        public string Hint { get { return "Actívalo y haz clic en la cara de un taladro para ver su rosca o su diámetro, o en una arista redonda para ver su Ø; púlsalo de nuevo para salir"; } }
         public CommandIcon Icon { get { return CommandIcon.Measure; } }
 
         public IReadOnlyList<DocumentKind> DocumentTypes
